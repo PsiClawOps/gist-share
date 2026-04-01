@@ -1,7 +1,8 @@
 ---
 name: gist-share
-version: 1.0.0
+version: 1.0.1
 description: Post content to GitHub Gist and get back a shareable URL. Rich context sharing between agents, operators, and humans.
+homepage: https://github.com/PsiClawOps/gist-share
 ---
 
 # gist-share

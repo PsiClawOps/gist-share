@@ -1,4 +1,4 @@
-# gist-share
+# gist-post
 
 > An OpenClaw skill for posting content to GitHub Gist and getting back a shareable URL.
 
@@ -24,50 +24,26 @@ When an agent needs to hand off context to a human, another agent, or a future s
 ### 1. Install the skill
 
 ```bash
-clawhub install gist-share
+clawhub install gist-post
 ```
 
 Or clone this repo into your OpenClaw skills directory:
 
 ```bash
-git clone https://github.com/PsiClawOps/gist-share ~/.openclaw/skills/gist-share
+git clone https://github.com/PsiClawOps/gist-share ~/.openclaw/skills/gist-post
 ```
 
-### 2. Create a GitHub Personal Access Token (PAT)
+### 2. Create a GitHub Personal Access Token
 
-1. Go to [github.com/settings/tokens](https://github.com/settings/tokens)
-2. Click **"Generate new token (classic)"**
-3. Give it a name like `openclaw-gist`
-4. Check the **`gist`** scope — that's all you need
-5. Click **Generate token**
-6. Copy the token (you won't see it again)
+You need a GitHub PAT scoped to `gist`. Your agent can walk you through the exact steps — just ask them how to create a GitHub personal access token with gist scope.
 
 ### 3. Set your token
 
-Add it to your shell profile (`~/.bashrc`, `~/.zshrc`, etc.):
-
 ```bash
-echo 'export GITHUB_TOKEN=ghp_yourTokenHere' >> ~/.zshrc
-source ~/.zshrc
+export GITHUB_TOKEN=your_token_here
 ```
 
-Or set it for the current session only:
-
-```bash
-export GITHUB_TOKEN=ghp_yourTokenHere
-```
-
-### 4. Verify
-
-```bash
-gh auth status
-```
-
-You should see your account with `gist` listed under token scopes.
-
-> **Don't have `gh` installed?**
-> - macOS: `brew install gh`
-> - Linux: `apt install gh` or see [cli.github.com](https://cli.github.com)
+Or add it to your shell profile for persistence.
 
 ---
 
@@ -107,26 +83,15 @@ https://gist.github.com/USERNAME/HASH
 
 ---
 
-## Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| `gh: command not found` | Install via `brew install gh` or `apt install gh` |
-| `HTTP 401 Unauthorized` | Token missing or expired — redo setup |
-| Token missing `gist` scope | Regenerate PAT with `gist` scope checked |
-| `gh auth status` shows invalid | Run `gh auth login` and follow prompts |
-
----
-
 ## ClawHub
 
 Install via the ClawHub registry:
 
 ```bash
-clawhub install gist-share
+clawhub install gist-post
 ```
 
-Browse: [clawhub.ai/ragesaq/gist-share](https://clawhub.ai/ragesaq/gist-share)
+Browse: [clawhub.ai/psiclawops/gist-post](https://clawhub.ai/psiclawops/gist-post)
 
 ---
 
